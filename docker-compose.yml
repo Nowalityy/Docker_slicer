@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  slicer-m1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: slicer-m1-test
+    image: slicer-m1:latest
+
+    # Environnement
+    environment:
+      - DISPLAY=
+      - QT_QPA_PLATFORM=offscreen
+      - SLICER_HOME=/opt/Slicer
+      - PLUGIN_PATH=/opt/plugins/M1_percisio
+
+    # Volumes (optionnel - pour accéder aux fichiers du host)
+    volumes:
+      - ./workspace:/workspace
+      - ./data:/data
+
+    # Ressources
+    cpu_shares: 1024
+    mem_limit: 4g
+
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Network
+    networks:
+      - slicer-network
+
+networks:
+  slicer-network:
+    driver: bridge
